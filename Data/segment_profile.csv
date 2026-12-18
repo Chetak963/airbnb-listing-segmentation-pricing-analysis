@@ -1,0 +1,7 @@
+segment,listings,share_pct,median_price_usd,median_price_vs_city,median_guests,median_min_nights,median_rating,median_reviews,median_host_listings
+Established Mainstream,126851,45.8,65.06,0.91,2,2,97,12,1
+New / Low-Review Listings,63070,22.8,60.12,1.0,2,2,,0,1
+Long-Stay Listings,33582,12.1,76.9,0.91,2,30,97,2,1
+Premium Large Properties,21857,7.9,259.46,3.79,7,3,98,2,2
+Professional Hosts,17632,6.4,80.41,1.21,3,2,94,1,66
+Low-Rated Listings,13854,5.0,59.15,0.84,2,2,75,2,2

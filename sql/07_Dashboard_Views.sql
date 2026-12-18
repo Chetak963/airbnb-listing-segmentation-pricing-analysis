@@ -1,4 +1,4 @@
--- 06 - DASHBOARD VIEWS
+-- 07 - DASHBOARD VIEWS
 -- Purpose: Create SQL views used by Power BI
 
 USE airbnb;
@@ -24,6 +24,7 @@ SELECT
     minimum_nights,
 
     review_scores_rating,
+    review_scores_rating_raw,
     total_reviews,
 
     host_is_superhost,
@@ -50,7 +51,7 @@ SELECT
 
     ROUND(AVG(price_usd), 2) AS avg_price_usd,
 
-    ROUND(AVG(review_scores_rating), 2) AS avg_rating,
+    ROUND(AVG(review_scores_rating_raw), 2) AS avg_rating,
 
     ROUND(AVG(total_reviews), 2) AS avg_reviews,
 
@@ -78,7 +79,7 @@ SELECT
 
     ROUND(AVG(price_usd), 2) AS avg_price_usd,
 
-    ROUND(AVG(review_scores_rating), 2) AS avg_rating,
+    ROUND(AVG(review_scores_rating_raw), 2) AS avg_rating,
 
     ROUND(AVG(total_reviews), 2) AS avg_reviews
 
@@ -87,4 +88,24 @@ FROM dbo.AirbnbFinal
 WHERE price_usd > 0
 
 GROUP BY city;
+GO
+
+
+
+CREATE OR ALTER VIEW dbo.vw_PriceByCityRoom AS
+SELECT DISTINCT city, room_type,
+    COUNT(*) OVER (PARTITION BY city, room_type) AS listings,
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY price_usd)
+        OVER (PARTITION BY city, room_type) AS median_price_usd
+FROM dbo.AirbnbFinal
+WHERE price_usd > 0;
+GO
+
+
+
+CREATE OR ALTER VIEW dbo.vw_SegmentByCity AS
+SELECT city, final_cluster_name, COUNT(*) AS listings,
+    CAST(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY city) AS DECIMAL(5,1)) AS pct_of_city
+FROM dbo.AirbnbFinal
+GROUP BY city, final_cluster_name;
 GO

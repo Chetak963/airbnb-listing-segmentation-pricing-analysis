@@ -1,4 +1,4 @@
--- 05 - FINAL CLUSTER TABLE
+-- 06 - FINAL CLUSTER TABLE
 
 USE airbnb;
 GO
@@ -27,6 +27,7 @@ CREATE TABLE dbo.AirbnbFinal
     minimum_nights INT,
 
     review_scores_rating DECIMAL(5,2),
+    review_scores_rating_raw DECIMAL(5,2),
     total_reviews INT,
 
     host_is_superhost CHAR(1),
@@ -43,7 +44,7 @@ GO
 -- IMPORT FINAL PYTHON CLUSTERING RESULTS
 
 BULK INSERT dbo.AirbnbFinal
-FROM 'E:\All\Data Analysis\Projects\Airbnb\final_airbnb_clusters.csv'
+FROM 'E:\All\Data Analysis\Projects\2.Airbnb\Airbnb-Listing-Segmentation-Pricing-Analysis\Data\final_airbnb_clusters.csv'
 WITH
 (
     FORMAT = 'CSV',
@@ -94,7 +95,7 @@ SELECT
     final_cluster_name,
     COUNT(*) AS listings,
     ROUND(AVG(price_usd), 2) AS avg_price_usd,
-    ROUND(AVG(review_scores_rating), 2) AS avg_rating,
+    ROUND(AVG(review_scores_rating_raw), 2) AS avg_rating,
     ROUND(AVG(total_reviews), 2) AS avg_reviews,
     ROUND(AVG(accommodates), 2) AS avg_accommodates,
     ROUND(AVG(minimum_nights), 2) AS avg_minimum_nights
@@ -102,3 +103,7 @@ FROM dbo.AirbnbFinal
 WHERE price_usd > 0
 GROUP BY final_cluster_name
 ORDER BY listings DESC;
+
+SELECT COUNT(*) AS raw_rating_missing
+FROM dbo.AirbnbFinal
+WHERE review_scores_rating_raw IS NULL;   -- expect 89,567

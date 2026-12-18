@@ -1,4 +1,4 @@
--- 03 - EXPLORATORY ANALYSIS
+-- 04 - EXPLORATORY ANALYSIS
 -- Purpose: Explore pricing, reviews, listings, hosts,
 --          and geographic patterns in the Airbnb dataset
 
